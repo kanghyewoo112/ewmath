@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>은우의 우주 시계 여행 🚀</title>
+<meta name="description" content="별이와 함께 시계 보는 법을 배우고, 퀴즈로 한 단계씩 알아가는 우주 시계 여행">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕒%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0f0a2e;--bg2:#2b1a63;--bg3:#4a2a85;--pink:#ff7eb6;--pink2:#ffc2e2;--sky:#4cc9f0;--yellow:#ffe27a;--mint:#6ee7b7;--ink:#2a1b5e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:#fff;font-size:20px;line-height:1.5;
+ background:radial-gradient(1100px 700px at 85% -10%,#7a47c9 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#d6479b66 0%,transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg3));background-attachment:fixed;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.drift{position:absolute;font-size:28px;opacity:.5;animation:drift 40s linear infinite;left:-60px}
+@keyframes drift{from{transform:translateX(0) rotate(0)}to{transform:translateX(115vw) rotate(360deg)}}
+#app{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:14px 14px 70px}
+h1,h2,h3{margin:0;font-weight:400}
+.card{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);border-radius:30px;backdrop-filter:blur(6px);padding:18px}
+.btn{font:inherit;font-size:22px;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;color:var(--ink);background:var(--yellow);box-shadow:0 6px 0 #d9a900;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #d9a900}
+.btn.pink{background:var(--pink);box-shadow:0 6px 0 #d94f90;color:#fff}.btn.pink:active{box-shadow:0 2px 0 #d94f90}
+.btn.sky{background:var(--sky);box-shadow:0 6px 0 #1e9cc4;color:#fff}.btn.sky:active{box-shadow:0 2px 0 #1e9cc4}
+.btn.ghost{background:rgba(255,255,255,.18);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn.sm{font-size:17px;padding:8px 16px}
+.btn[disabled]{opacity:.45;cursor:default}
+.topbar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.ttl{font-size:26px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+/* home */
+.hero{display:flex;align-items:center;gap:14px;margin:6px 0 18px}
+.hero .mascot{width:92px;flex:none;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.15;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.hero p{margin:4px 0 0;opacity:.9}
+.stat{margin-left:auto;text-align:right;font-size:18px}
+.stat b{color:var(--yellow);font-size:26px}
+.path{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.path{grid-template-columns:1fr 1fr}}
+.stage{display:flex;gap:14px;align-items:center;position:relative}
+.stage .planet{width:88px;height:88px;flex:none;animation:bob 4s ease-in-out infinite}
+.stage:nth-child(even) .planet{animation-delay:-2s}
+.planet.locked{filter:grayscale(1) brightness(.8);opacity:.7;animation:none}
+.stage .no{font-size:15px;opacity:.8}
+.stage h3{font-size:24px}
+.stage .d{font-size:16px;opacity:.9}
+.stage .sr{font-size:24px;letter-spacing:2px;color:var(--yellow)}
+.stage .sr .off{color:rgba(255,255,255,.3)}
+.stage .acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.stage.lock{opacity:.75}
+.lockb{position:absolute;right:14px;top:10px;font-size:26px}
+.foot{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+details.par{margin-top:20px;font-size:16px;opacity:.95}
+details.par summary{cursor:pointer}
+/* clock */
+.clockbox{background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.28),rgba(255,255,255,.08));border-radius:34px;padding:10px;display:flex;justify-content:center;align-items:center}
+svg.clock{width:100%;max-width:340px;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.hand{transition:transform .6s cubic-bezier(.4,1.4,.5,1);transform-origin:120px 120px;transform-box:view-box}
+.hand .hit{stroke:transparent;stroke-width:30;stroke-linecap:round;pointer-events:stroke}
+.clock.tap .hand{cursor:pointer}
+.hand.glow .vis{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px currentColor);animation:pul 1s ease-in-out infinite}
+@keyframes pul{50%{opacity:.6}}
+.hand.hh{color:var(--pink)}.hand.mh{color:var(--sky)}
+.num{font-family:inherit;font-size:20px;fill:#3b2a6b;text-anchor:middle;dominant-baseline:central;transition:all .2s}
+.num.hi{fill:#fff;font-size:28px;paint-order:stroke;stroke:#ff4fa3;stroke-width:7px}
+.mlab{font-size:9px;fill:#0b8fbd;text-anchor:middle;dominant-baseline:central}
+/* lesson */
+.lesson{display:grid;gap:16px}
+@media(min-width:760px){.lesson{grid-template-columns:1fr 1fr;align-items:start}}
+.bubble{position:relative;background:#fff;color:var(--ink);border-radius:26px;padding:16px 20px;font-size:23px;line-height:1.55;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.bubble b.p{color:#e0408f}.bubble b.s{color:#0a8fbd}.bubble b.y{color:#d98a00}
+.spk{position:absolute;right:8px;bottom:6px;border:0;background:#f3ecff;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+.speak{display:flex;gap:12px;align-items:flex-start}
+.speak .mascot{width:70px;flex:none;animation:bob 2.6s ease-in-out infinite}
+.speak .bubble{flex:1}
+.speak .bubble:before{content:'';position:absolute;left:-12px;top:26px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.readout{margin:12px 0;background:rgba(0,0,0,.28);border-radius:22px;padding:8px 16px;display:flex;align-items:baseline;justify-content:center;gap:14px}
+.readout .ko{font-size:32px;color:var(--yellow)}
+.readout .dg{font-size:26px;font-family:'Courier New',monospace;letter-spacing:2px;color:var(--mint)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.ctl .grp{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.22);padding:8px 12px;border-radius:22px}
+.ctl .lb{font-size:18px;min-width:30px;text-align:center}
+.ctl .btn{padding:8px 16px;font-size:20px}
+.dots{display:flex;gap:8px;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}.dot.on{background:var(--yellow);transform:scale(1.3)}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.extra{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.day{margin-top:12px;background:rgba(0,0,0,.25);border-radius:20px;padding:10px 14px;font-size:19px;text-align:center;line-height:1.8}
+/* quiz */
+.pips{font-size:26px;letter-spacing:3px;color:rgba(255,255,255,.3)}
+.pip.ok{color:var(--yellow)}.pip.miss{color:#9c8bd0}.pip.cur{color:#fff;display:inline-block;animation:bob 1.2s infinite}
+.qbody{display:grid;gap:14px;margin-top:14px}
+@media(min-width:760px){.qbody.hasclock{grid-template-columns:1fr 1fr;align-items:center}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{font:inherit;font-size:26px;border:4px solid transparent;border-radius:24px;background:#fff;color:var(--ink);padding:14px 8px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2);line-height:1.2}
+.opt small{display:block;font-size:16px;color:#7a6aa8;margin-top:2px}
+.opt:active{transform:translateY(3px)}
+.opt.good{background:#b9f6d3;border-color:#2fbf71}
+.opt.bad{background:#ffd5dc;border-color:#ff6b86;animation:shake .35s}
+.opt[disabled]{cursor:default}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{min-height:54px;margin-top:12px;font-size:23px;text-align:center;border-radius:20px;padding:8px 12px}
+.fb.good{background:rgba(110,231,183,.25);color:#c9ffe5}.fb.bad{background:rgba(255,126,182,.25);color:#ffe0ef}
+.nextrow{display:flex;justify-content:center;margin-top:10px}
+/* result */
+.center{text-align:center}
+.big{font-size:54px;letter-spacing:6px;color:var(--yellow);text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.conf{position:fixed;top:-40px;font-size:26px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.cert{background:linear-gradient(#fffdf2,#fff3c9);color:var(--ink);border:10px double #e0a800;border-radius:24px;padding:28px 18px;text-align:center}
+.cert h2{font-size:clamp(26px,6vw,40px);color:#b8326f}
+.cert .nm{font-size:44px;margin:8px 0;color:#6a3fb5}
+.pgrid{display:grid;gap:14px}
+@media(min-width:760px){.pgrid{grid-template-columns:1fr 1fr;align-items:start}}
+@media print{body{background:#fff}#stars,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="app"></div>
+<script>
+'use strict';
+/* ---------- 기본 도구 ---------- */
+const app=document.getElementById('app');
+const STORE='eunwoo-clock-v1';
+let save={stars:[0,0,0,0,0,0],muted:false};
+try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&Array.isArray(s.stars))save=Object.assign(save,s);}catch(e){}
+const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(save));}catch(e){}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rint(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmtKo=(h,m)=>m===0?`${h}시`:`${h}시 ${m}분`;
+const fmtDg=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
+const norm=h=>((h-1+12)%12)+1;
+
+/* ---------- 배경 별 ---------- */
+(function(){const box=document.getElementById('stars');
+ for(let i=0;i<70;i++){const s=document.createElement('i');s.className='star';const z=Math.random()*3+1.5;
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;box.appendChild(s);}
+ ['🪐','🚀','🌙','🛸','☄️'].forEach((e,i)=>{const d=document.createElement('span');d.className='drift';d.textContent=e;d.style.top=(8+i*18)+'%';d.style.animationDelay=(-i*8)+'s';d.style.animationDuration=(34+i*9)+'s';box.appendChild(d);});
+})();
+
+/* ---------- 소리·읽어주기 ---------- */
+let ac;
+function beep(seq){if(save.muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime;
+ seq.forEach(([f,t,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t0+t);g.gain.exponentialRampToValueAtTime(.18,t0+t+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+t+d);
+  o.connect(g);g.connect(ac.destination);o.start(t0+t);o.stop(t0+t+d+.05);});}catch(e){}}
+const S_OK=[[784,0,.15],[1047,.12,.28]],S_BAD=[[330,0,.2],[262,.16,.28]],S_WIN=[[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.5]],S_TICK=[[880,0,.08]];
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[^\p{L}\p{N}\s.,!?]/gu,' '));u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
+function confetti(){const em=['⭐','🌟','✨','🪐','🚀','💖'];for(let i=0;i<34;i++){const s=document.createElement('span');s.className='conf';s.textContent=pick(em);
+ s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2.2+Math.random()*2.2)+'s';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5500);}}
+
+/* ---------- 마스코트·행성 ---------- */
+const MASCOT=`<svg viewBox="0 0 100 100"><polygon points="50,5 61,36 95,37 68,57 78,91 50,71 22,91 32,57 5,37 39,36" fill="#ffe27a" stroke="#ffb703" stroke-width="5" stroke-linejoin="round"/><circle cx="41" cy="50" r="4" fill="#3b2a6b"/><circle cx="59" cy="50" r="4" fill="#3b2a6b"/><circle cx="42.3" cy="48.6" r="1.4" fill="#fff"/><circle cx="60.3" cy="48.6" r="1.4" fill="#fff"/><path d="M43 59 Q50 66 57 59" stroke="#3b2a6b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="58" r="4.5" fill="#ff7eb6" opacity=".6"/><circle cx="65" cy="58" r="4.5" fill="#ff7eb6" opacity=".6"/></svg>`;
+const STAGES=[
+ {name:'달나라',title:'시계와 친구해요',desc:'짧은바늘·긴바늘 알기',c1:'#fff6c2',c2:'#ffd166'},
+ {name:'분홍별',title:'정각 읽기',desc:'“몇 시” 읽기',c1:'#ffd0e8',c2:'#ff7eb6'},
+ {name:'민트별',title:'30분 읽기',desc:'“몇 시 30분” 읽기',c1:'#c9f8e8',c2:'#4fd1a5'},
+ {name:'토성',title:'5분씩 세기',desc:'5, 10, 15, 20 …',c1:'#e3d6ff',c2:'#9b7bff',ring:1},
+ {name:'하늘별',title:'몇 시 몇 분',desc:'1분 눈금까지 읽기',c1:'#c9ecff',c2:'#4cc9f0'},
+ {name:'은하수',title:'1시간과 하루',desc:'오전·오후, 24시간',c1:'#ffe0b8',c2:'#ff9f45'}
+];
+function planet(i,locked){const s=STAGES[i],id='pg'+i;
+ const deco=[`<circle cx="32" cy="36" r="6" fill="#0002"/><circle cx="70" cy="32" r="4" fill="#0002"/><circle cx="72" cy="68" r="7" fill="#0002"/>`,
+  `<path d="M18 40 Q50 30 82 40" stroke="#fff8" stroke-width="4" fill="none"/><path d="M17 66 Q50 76 83 66" stroke="#fff8" stroke-width="4" fill="none"/>`,
+  `<circle cx="30" cy="66" r="5" fill="#fff6"/><circle cx="72" cy="34" r="6" fill="#fff6"/><circle cx="76" cy="62" r="3" fill="#fff6"/>`,
+  ``,`<path d="M50 20 l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff9"/>`,
+  `<circle cx="30" cy="34" r="2.5" fill="#fff"/><circle cx="74" cy="40" r="2" fill="#fff"/><circle cx="66" cy="72" r="3" fill="#fff"/><circle cx="26" cy="64" r="2" fill="#fff"/>`][i];
+ const ringBack=s.ring?`<ellipse cx="50" cy="54" rx="46" ry="11" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="6" transform="rotate(-16 50 54)"/>`:'';
+ const ringFront=s.ring?`<path d="M4 54 A46 11 0 0 0 96 54" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="6" stroke-linecap="round" transform="rotate(-16 50 54)"/>`:'';
+ return `<svg viewBox="0 0 100 100" class="planet ${locked?'locked':''}"><defs><radialGradient id="${id}" cx="35%" cy="30%"><stop offset="0" stop-color="${s.c1}"/><stop offset="1" stop-color="${s.c2}"/></radialGradient></defs>${ringBack}<circle cx="50" cy="50" r="33" fill="url(#${id})"/>${deco}
+ <circle cx="41" cy="50" r="3.6" fill="#3b2a6b"/><circle cx="59" cy="50" r="3.6" fill="#3b2a6b"/><circle cx="42" cy="48.8" r="1.2" fill="#fff"/><circle cx="60" cy="48.8" r="1.2" fill="#fff"/>
+ <path d="M44 58 Q50 64 56 58" stroke="#3b2a6b" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="35" cy="57" r="4.5" fill="#ff7eb6" opacity=".5"/><circle cx="65" cy="57" r="4.5" fill="#ff7eb6" opacity=".5"/>${ringFront}</svg>`;}
+
+/* ---------- 시계 ---------- */
+function mkClock({showMin=false,ticks=true,tap=false}={}){
+ const wrap=document.createElement('div');wrap.className='clockbox';
+ let g='';
+ for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?91:85,r2=94;
+  g+=`<line x1="${120+Math.sin(a)*r1}" y1="${120-Math.cos(a)*r1}" x2="${120+Math.sin(a)*r2}" y2="${120-Math.cos(a)*r2}" stroke="${i%5?'#c7b6ee':'#8b6fd0'}" stroke-width="${i%5?1.2:2.6}" stroke-linecap="round"/>`;}
+ for(let n=1;n<=12;n++){const a=n*30*Math.PI/180;g+=`<text class="num n${n}" x="${120+Math.sin(a)*68}" y="${120-Math.cos(a)*68}">${n}</text>`;
+  if(showMin)g+=`<text class="mlab" x="${120+Math.sin(a)*108}" y="${120-Math.cos(a)*108}">${n*5===60?'0':n*5}</text>`;}
+ const svg=`<svg viewBox="0 0 240 240" class="clock ${tap?'tap':''}" role="img" aria-label="시계">
+ <defs><radialGradient id="face" cx="50%" cy="40%"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#ffe9f6"/></radialGradient></defs>
+ <circle cx="120" cy="120" r="100" fill="#ff9ccf" opacity=".35"/>
+ <circle cx="120" cy="120" r="98" fill="url(#face)" stroke="#ff7eb6" stroke-width="6"/>
+ ${g}
+ <g class="hand hh"><line class="hit" x1="120" y1="126" x2="120" y2="72"/><line class="vis" x1="120" y1="128" x2="120" y2="72" stroke="#ff7eb6" stroke-width="11" stroke-linecap="round"/><line x1="120" y1="118" x2="120" y2="80" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" pointer-events="none"/></g>
+ <g class="hand mh"><line class="hit" x1="120" y1="130" x2="120" y2="46"/><line class="vis" x1="120" y1="132" x2="120" y2="44" stroke="#4cc9f0" stroke-width="7" stroke-linecap="round"/><line x1="120" y1="118" x2="120" y2="54" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" pointer-events="none"/></g>
+ <circle cx="120" cy="120" r="8" fill="#ffe27a" stroke="#ff7eb6" stroke-width="3"/></svg>`;
+ wrap.innerHTML=svg;
+ const hh=wrap.querySelector('.hh'),mh=wrap.querySelector('.mh');let aH=0,aM=0,first=true;
+ const api={el:wrap,h:12,m:0,
+  set(h,m,instant){api.h=h;api.m=m;const tot=(h%12)*60+m,tH=tot*.5,tM=m*6;
+   const adj=(cur,t)=>cur+((((t-cur)%360)+540)%360-180);
+   if(first){aH=tH;aM=tM;first=false;}else{aH=adj(aH,tH);aM=adj(aM,tM);}
+   if(instant){hh.style.transition=mh.style.transition='none';}
+   hh.style.transform=`rotate(${aH}deg)`;mh.style.transform=`rotate(${aM}deg)`;
+   if(instant){void hh.getBoundingClientRect();hh.style.transition=mh.style.transition='';}},
+  hl(w){hh.classList.toggle('glow',w==='hour'||w==='both');mh.classList.toggle('glow',w==='min'||w==='both');},
+  spin(){/* 긴바늘 한 바퀴 */const h=api.h,m=api.m;aM+=360;aH+=30;mh.style.transform=`rotate(${aM}deg)`;hh.style.transform=`rotate(${aH}deg)`;api.h=norm(h+1);api.m=m;},
+  count(){const ns=[...wrap.querySelectorAll('.num')];ns.forEach(n=>n.classList.remove('hi'));
+   ns.forEach((n,i)=>setTimeout(()=>{ns.forEach(x=>x.classList.remove('hi'));n.classList.add('hi');beep([[440+i*40,0,.1]]);if(i===11)setTimeout(()=>n.classList.remove('hi'),500);},i*480));},
+  onTap(cb){hh.addEventListener('click',()=>cb('hour'));mh.addEventListener('click',()=>cb('min'));}};
+ return api;}
+
+/* 시계 조절 버튼: cfg {h,m5,m1}, st {h,m} */
+function mkControls(cfg,st,clock,onChange){
+ const box=document.createElement('div');box.className='ctl';
+ const upd=()=>{clock.set(st.h,st.m);onChange&&onChange();};
+ const addMin=d=>{const tot=(((st.h%12)*60+st.m+d)%720+720)%720;st.h=Math.floor(tot/60)||12;st.m=tot%60;upd();};
+ const grp=(label,btns)=>{const g=document.createElement('div');g.className='grp';g.innerHTML=`<span class="lb">${label}</span>`;
+  btns.forEach(([t,fn,cls])=>{const b=document.createElement('button');b.className='btn '+(cls||'');b.textContent=t;b.onclick=()=>{beep(S_TICK);fn();};g.appendChild(b);});box.appendChild(g);};
+ if(cfg.h)grp('시',[['−1',()=>{st.h=norm(st.h-1);upd();},'pink'],['+1',()=>{st.h=norm(st.h+1);upd();},'pink']]);
+ if(cfg.m5||cfg.m1){const b=[];
+  if(cfg.m5)b.push(['−5',()=>addMin(-5),'sky'],['+5',()=>addMin(5),'sky']);
+  if(cfg.m1)b.push(['−1',()=>addMin(-1),'sky'],['+1',()=>addMin(1),'sky']);
+  grp('분',b);}
+ return box;}
+
+/* ---------- 레슨 데이터 ---------- */
+const P=t=>`<b class="p">${t}</b>`,S=t=>`<b class="s">${t}</b>`,Y=t=>`<b class="y">${t}</b>`;
+const LESSONS=[
+ [{t:`안녕! 나는 별이야 ⭐ 오늘부터 ${Y('시계')}를 배울 거야! 시계에는 ${Y('1부터 12까지')} 숫자가 있어. 같이 세어 볼까?`,h:12,m:0,btns:[{t:'🔢 숫자 세어 보기',fn:c=>c.clock.count()}]},
+  {t:`바늘이 두 개 있어. 짧고 통통한 ${P('분홍 바늘')}은 ${P('짧은바늘')}이야. 짧은바늘은 ${P('“몇 시”')}인지 알려 줘!`,h:3,m:0,hl:'hour'},
+  {t:`길고 날씬한 ${S('하늘색 바늘')}은 ${S('긴바늘')}이야. 긴바늘은 ${S('“몇 분”')}인지 알려 줘!`,h:3,m:0,hl:'min'},
+  {t:`긴바늘이 ${Y('12')}를 가리키면 ${Y('정각')}이야! 그때는 짧은바늘이 가리키는 숫자가 바로 “몇 시”! 지금은 ${Y('3시')}야.`,h:3,m:0,hl:'both'}],
+ [{t:`긴바늘이 ${Y('12')}에 딱! 있으면 정각이야. 짧은바늘이 ${P('7')}을 가리키니까 ${Y('7시')}!`,h:7,m:0,hl:'hour'},
+  {t:`직접 해 볼까? ${P('시 버튼')}을 눌러서 짧은바늘을 움직여 봐. 1시부터 12시까지 읽어 보자!`,h:1,m:0,ctl:{h:1}},
+  {t:`${Y('12시')}는 짧은바늘과 긴바늘이 둘 다 12에 모여요. 쏙 겹쳐서 하나처럼 보여!`,h:12,m:0,hl:'both'}],
+ [{t:`긴바늘이 ${Y('6')}에 오면 ${Y('30분')}이야. 시계를 ${Y('반 바퀴')} 돌았거든! 그래서 “반”이라고도 해.`,h:3,m:30,hl:'min'},
+  {t:`짧은바늘을 봐! 3시 30분에는 3과 4 ${Y('사이')}에 있어. 아직 4에 도착 안 했으니까 “${Y('3시')}” 30분이야.`,h:3,m:30,hl:'hour'},
+  {t:`${P('시 버튼')}을 눌러 봐. 긴바늘은 계속 6! 몇 시 30분이 되는지 읽어 보자.`,h:5,m:30,ctl:{h:1}}],
+ [{t:`시계 숫자 하나는 ${Y('5분')}이야! ${S('분 버튼')}을 눌러 5분씩 올려 봐. ${Y('5, 10, 15, 20 …')} 뛰어 세기!`,h:4,m:0,showMin:1,ctl:{m5:1}},
+  {t:`외워 두면 좋은 것! 3은 ${Y('15분')}, 6은 ${Y('30분')}, 9는 ${Y('45분')}, 12는 ${Y('정각')}! 버튼을 눌러 봐.`,h:4,m:0,showMin:1,hl:'min',
+   btns:[{t:'15분',fn:c=>c.go(c.cur.h,15)},{t:'30분',fn:c=>c.go(c.cur.h,30)},{t:'45분',fn:c=>c.go(c.cur.h,45)},{t:'정각',fn:c=>c.go(c.cur.h,0)}]},
+  {t:`시계 읽는 순서! ① ${P('짧은바늘')}로 “몇 시” ② ${S('긴바늘')}로 “몇 분”. 이 시계는 ${Y('4시 20분')}이야!`,h:4,m:20,showMin:1,hl:'both'}],
+ [{t:`숫자와 숫자 사이에는 작은 눈금이 있어. 눈금 ${Y('한 칸')}은 ${Y('1분')}이야! ${S('분 버튼')}으로 1분씩 움직여 봐.`,h:2,m:0,showMin:1,ctl:{m5:1,m1:1}},
+  {t:`7시 43분은 이렇게 읽어요. 긴바늘이 ${S('8')}(40분)을 지나서 눈금 3칸 더 갔어. ${Y('40분 + 3분 = 43분')}!`,h:7,m:43,showMin:1,hl:'min'},
+  {t:`짧은바늘이 다음 숫자에 거의 왔어도, 아직 지나지 않았으면 ${Y('앞의 숫자')}가 “시”야. 이 시계는 8이 아니라 ${Y('7시 50분')}!`,h:7,m:50,showMin:1,hl:'hour'},
+  {t:`이제 마음대로 움직여 봐! 시계를 ${Y('몇 시 몇 분')}으로 읽을 수 있어?`,h:9,m:12,showMin:1,ctl:{h:1,m5:1,m1:1}}],
+ [{t:`긴바늘이 시계를 ${Y('한 바퀴')} 돌면 ${Y('60분')}이야. 그리고 ${Y('1시간')}이 지났다는 뜻이야! 버튼을 눌러 봐.`,h:3,m:0,hl:'min',btns:[{t:'🔄 한 바퀴 돌리기',fn:c=>{c.clock.spin();c.cur.h=norm(c.cur.h+1);c.refresh();}}]},
+  {t:`${Y('하루')}는 ${Y('24시간')}이야. 시계를 ${Y('두 바퀴')} 돌아야 하루가 끝나요! 12시간 + 12시간 = 24시간.`,h:12,m:0,extra:`<div class="day"><span>🌙 밤 12시</span> → <span>☀️ 낮 12시</span> → <span>🌙 밤 12시</span></div>`},
+  {t:`하루의 앞쪽 12시간은 ${Y('오전')} ☀️, 뒤쪽 12시간은 ${Y('오후')} 🌙! 아침 8시는 오전, 낮 1시와 저녁 7시는 오후예요.`,h:8,m:0,extra:`<div class="day"><span>🌅 아침 8시 = 오전</span><br><span>🍱 낮 1시 = 오후</span><br><span>🌃 밤 9시 = 오후</span></div>`}]
+];
+
+/* ---------- 문제 만들기 ---------- */
+function readQ(o){ // o:{mins, dist, showMin, text, hint}
+ const h=rint(1,12),m=pick(o.mins);let dist=o.dist||o.mins;
+ if(typeof dist==='function')dist=dist(m);
+ const key=(a,b)=>a+':'+b,pool=new Map();pool.set(key(h,m),[h,m]);
+ const cand=[[norm(h+1),m],[norm(h-1),m]];
+ shuffle(dist.filter(x=>x!==m)).slice(0,2).forEach(x=>cand.push([h,x]));
+ if(m%5===0&&m>0&&m/5!==h)cand.push([m/5,(h*5)%60]);
+ cand.push([norm(h+1),pick(dist)]);
+ shuffle(cand).forEach(c=>{if(pool.size<4&&!pool.has(key(c[0],c[1])))pool.set(key(c[0],c[1]),c);});
+ while(pool.size<4){const c=[rint(1,12),pick(dist)];pool.set(key(c[0],c[1]),c);}
+ const arr=shuffle([...pool.values()]);
+ return {kind:'read',h,m,showMin:o.showMin,text:o.text||'시계를 읽어 보세요. 몇 시일까요?',hint:o.hint,
+  opts:arr.map(([a,b])=>({label:fmtKo(a,b),sub:fmtDg(a,b)})),ans:arr.findIndex(([a,b])=>a===h&&b===m)};}
+function setQ(o){const h=rint(1,12),m=pick(o.mins);let sh=norm(h+rint(2,9)),sm=o.startMin??0;
+ return {kind:'set',h,m,sh,sm,showMin:o.showMin,ctl:o.ctl,text:`시계를 ${fmtKo(h,m)}에 맞춰 보세요. 버튼을 눌러 바늘을 움직여요!`};}
+function tapQ(w){return {kind:'tap',which:w,h:rint(1,12),m:0,text:w==='hour'?'짧은바늘을 눌러 보세요! 어떤 바늘일까?':'긴바늘을 눌러 보세요! 어떤 바늘일까?',
+ hint:w==='hour'?'짧고 통통한 분홍 바늘이 짧은바늘이에요.':'길고 날씬한 하늘색 바늘이 긴바늘이에요.'};}
+function numQ(){const n=pick([1,2,3,4,5,7,8,9,10,11,6]);const h=rint(1,12);const c=n*5;
+ const wrong=shuffle([...new Set([n,c+5,c-5,n*10,c+10,c-10])].filter(v=>v>0&&v<60&&v!==c)).slice(0,3);const arr=shuffle([c,...wrong]);
+ return {kind:'num',h,m:c%60,showMin:true,text:`긴바늘이 ${n}을 가리켜요. 몇 분일까요?`,hint:`숫자 하나는 5분! ${n}×5 = ${c}. 5, 10, 15… 하고 ${n}번 세어 봐요.`,
+  opts:arr.map(v=>({label:v+'분'})),ans:arr.indexOf(c)};}
+function mcQ(text,opts,ans,hint,clk){return {kind:'mc',text,opts:opts.map(v=>({label:v})),ans,hint,...(clk||{})};}
+function buildQuiz(i){
+ const m5=[0,5,10,15,20,25,30,35,40,45,50,55];
+ if(i===0)return shuffle([tapQ('hour'),tapQ('min'),
+  readQ({mins:[0],text:'정각이에요! 몇 시일까요?',hint:'짧은바늘(분홍)이 가리키는 숫자를 읽어요.'}),
+  readQ({mins:[0],text:'정각이에요! 몇 시일까요?',hint:'긴바늘이 12에 있으면 정각! 짧은바늘이 가리키는 숫자가 “시”예요.'}),
+  readQ({mins:[0],text:'정각이에요! 몇 시일까요?',hint:'짧은바늘이 어느 숫자 위에 있는지 봐요.'})]);
+ if(i===1)return [0,1,2].map(()=>readQ({mins:[0],dist:[0,30],hint:'긴바늘이 12에 있어요. 짧은바늘이 가리키는 숫자가 “몇 시”예요.'})).concat([0,1].map(()=>setQ({mins:[0],ctl:{h:1}})));
+ if(i===2)return [0,1,2].map(()=>readQ({mins:[30],dist:[0,30],hint:'긴바늘이 6이면 30분! 짧은바늘이 지나온 숫자(두 숫자 중 작은 쪽)가 “시”예요.'})).concat([0,1].map(()=>setQ({mins:[30],ctl:{h:1,m5:1}})));
+ if(i===3)return [numQ(),numQ(),
+  readQ({mins:m5,showMin:true,text:'몇 시 몇 분일까요?',hint:'짧은바늘로 “시”, 긴바늘이 가리키는 숫자×5로 “분”을 읽어요.'}),
+  readQ({mins:m5.filter(x=>x),showMin:true,text:'몇 시 몇 분일까요?',hint:'긴바늘이 가리키는 숫자에 5를 곱해 봐요. 5, 10, 15, 20 …'}),
+  setQ({mins:m5.filter(x=>x),showMin:true,ctl:{h:1,m5:1}})];
+ if(i===4){const one=()=>{const m=pick([1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29,31,32,33,34,36,37,38,39,41,42,43,44,46,47,48,49,51,52,53,54,56,57,58,59]);return m;};
+  const dist1=m=>[m-1,m+1,m-2,m+2,m+5,m-5].filter(x=>x>=0&&x<60);
+  const r1=()=>readQ({mins:[one()],dist:dist1,showMin:true,text:'몇 시 몇 분일까요?',hint:'긴바늘이 지나간 큰 숫자×5를 먼저 세고, 작은 눈금 한 칸마다 1분씩 더해요.'});
+  return [readQ({mins:m5.filter(x=>x),showMin:true,text:'몇 시 몇 분일까요?',hint:'짧은바늘로 “시”, 긴바늘로 “분”!'}),
+   readQ({mins:m5.filter(x=>x),showMin:true,text:'몇 시 몇 분일까요?',hint:'긴바늘이 가리키는 숫자×5가 “분”이에요.'}),
+   readQ({mins:m5.filter(x=>x),text:'몇 시 몇 분일까요?',hint:'긴바늘이 가리키는 숫자×5가 “분”이에요.'}),r1(),
+   (()=>{const q=setQ({mins:[one()],showMin:true,ctl:{h:1,m5:1,m1:1}});return q;})()];}
+ /* 6단계 */
+ const h1=rint(1,11),h2=rint(1,11);
+ const ap=pick([[ '아침에 일어나는 7시는 오전일까요, 오후일까요?',0],['저녁밥 먹는 6시는 오전일까요, 오후일까요?',1],['낮에 점심 먹는 1시는 오전일까요, 오후일까요?',1],['아침밥 먹는 8시는 오전일까요, 오후일까요?',0],['잠자기 전 밤 9시는 오전일까요, 오후일까요?',1]]);
+ const ap2=pick([['학교 가는 아침 8시 30분은 오전일까요, 오후일까요?',0],['간식 먹는 오후 3시는 오전일까요, 오후일까요?',1]].filter(x=>x[0]!==ap[0]).concat([['잠에서 깬 아침 6시는 오전일까요, 오후일까요?',0]]));
+ const a1=shuffle(['30분','60분','100분','12분']);
+ const a2=shuffle(['12시간','24시간','60시간','10시간']);
+ const opts1=shuffle([norm(h1+1),norm(h1-1),norm(h1+2),h1===12?11:norm(h1+3)].map(v=>v+'시'));
+ const half=[norm(h2+1),norm(h2),norm(h2+2),norm(h2-1)];
+ return shuffle([
+  mcQ('1시간은 몇 분일까요?',a1,a1.indexOf('60분'),'긴바늘이 시계를 한 바퀴 돌면 60분, 그게 1시간이에요.'),
+  mcQ(`지금은 ${h1}시예요. 1시간 뒤는 몇 시일까요?`,opts1,opts1.indexOf(norm(h1+1)+'시'),'1시간이 지나면 짧은바늘이 숫자 하나만큼 가요.',{h:h1,m:0}),
+  mcQ('하루는 모두 몇 시간일까요?',a2,a2.indexOf('24시간'),'시계 한 바퀴가 12시간! 하루는 시계가 두 바퀴 돌아요.'),
+  mcQ(ap[0],['오전','오후'],ap[1],'하루의 앞쪽 12시간이 오전, 뒤쪽 12시간이 오후예요.'),
+  mcQ(ap2[0],['오전','오후'],ap2[1],'해가 뜨고 점심때까지가 오전, 점심 이후가 오후예요.')]);}
+
+/* ---------- 화면: 홈 ---------- */
+const unlocked=i=>i===0||save.stars[i-1]>=2;
+const starsHTML=n=>`<span class="sr">${'★'.repeat(n)}<span class="off">${'★'.repeat(3-n)}</span></span>`;
+function go(v,...a){window.scrollTo(0,0);try{speechSynthesis.cancel();}catch(e){}views[v](...a);}
+function home(){
+ const total=save.stars.reduce((a,b)=>a+b,0),all=save.stars.every(s=>s>=2);
+ app.innerHTML=`<div class="hero"><div class="mascot">${MASCOT}</div><div><h1>은우의 우주 시계 여행 🚀</h1><p>별이와 함께 별을 하나씩 지나며 시계 박사가 되어요!</p></div>
+  <div class="stat"><div><b>${total}</b> / 18 ⭐</div><button class="btn ghost sm" id="snd">${save.muted?'🔇 소리 꺼짐':'🔊 소리 켜짐'}</button></div></div>
+  <div class="path">${STAGES.map((s,i)=>{const ok=unlocked(i);return `<div class="card stage ${ok?'':'lock'}">${planet(i,!ok)}${ok?'':'<div class="lockb">🔒</div>'}
+   <div><div class="no">${i+1}단계 · ${s.name}</div><h3>${s.title}</h3><div class="d">${s.desc}</div>${starsHTML(save.stars[i])}
+   <div class="acts">${ok?`<button class="btn sm" data-learn="${i}">📖 배우기</button><button class="btn pink sm" data-quiz="${i}">🎯 퀴즈</button>`:`<span class="d">앞의 별에서 별 2개 이상!</span>`}</div></div></div>`;}).join('')}</div>
+  <div class="foot"><button class="btn sky" id="play">🕒 시계 놀이터</button>${all?'<button class="btn pink" id="cert">🏅 우주 시계 박사 인증서</button>':''}<button class="btn ghost sm" id="reset">처음부터 다시</button></div>
+  <details class="par"><summary>👨‍👩‍👧 부모님 안내</summary><p>각 별은 <b>배우기(짧은 설명+직접 움직여 보기) → 퀴즈 5문제</b> 순서예요. 한 번에 맞힌 문제가 4개 이상이어야 다음 별이 열려요(5개 ★★★, 4개 ★★). 틀리면 힌트가 나오고 다시 고를 수 있어요. 말풍선의 🔊를 누르면 읽어 줘요. 진행 상황은 이 기기의 브라우저에 저장돼요. 하루 10~15분, 한 별씩 천천히 하는 것을 추천해요.</p></details>`;
+ app.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>go('lesson',+b.dataset.learn,0));
+ app.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>go('quiz',+b.dataset.quiz));
+ document.getElementById('play').onclick=()=>go('play');
+ document.getElementById('snd').onclick=()=>{save.muted=!save.muted;persist();home();};
+ document.getElementById('reset').onclick=()=>{if(confirm('모든 별과 기록을 지우고 처음부터 시작할까요?')){save.stars=[0,0,0,0,0,0];persist();home();}};
+ const c=document.getElementById('cert');if(c)c.onclick=()=>go('cert');}
+
+/* ---------- 화면: 레슨 ---------- */
+let lastState={h:12,m:0};
+function lesson(si,idx){
+ const st=STAGES[si],slides=LESSONS[si],sl=slides[idx];const cur={h:sl.h,m:sl.m};
+ app.innerHTML=`<div class="topbar"><button class="btn ghost sm" id="back">← 지도</button><div class="ttl">${si+1}단계 · ${st.title}</div><div></div></div>
+  <div class="card lesson"><div id="cl"></div><div><div class="speak"><div class="mascot">${MASCOT}</div><div class="bubble" id="bb">${sl.t}<button class="spk" id="spk" aria-label="읽어 주기">🔊</button></div></div>
+  <div class="readout" id="ro"></div><div id="ctlbox"></div>${sl.extra||''}<div class="extra" id="ex"></div></div></div>
+  <div class="navrow"><button class="btn ghost" id="prev" ${idx?'':'disabled'}>◀ 이전</button><div class="dots">${slides.map((_,i)=>`<i class="dot ${i===idx?'on':''}"></i>`).join('')}</div>
+  <button class="btn ${idx===slides.length-1?'pink':''}" id="nx">${idx===slides.length-1?'퀴즈 도전! 🚀':'다음 ▶'}</button></div>`;
+ const clock=mkClock({showMin:!!sl.showMin});document.getElementById('cl').appendChild(clock.el);
+ const ro=document.getElementById('ro'),refresh=()=>{clock.set(cur.h,cur.m);ro.innerHTML=`<span class="ko">${fmtKo(cur.h,cur.m)}</span><span class="dg">${fmtDg(cur.h,cur.m)}</span>`;};
+ clock.set(lastState.h,lastState.m,true);requestAnimationFrame(()=>requestAnimationFrame(()=>{refresh();clock.hl(sl.hl);}));
+ ro.innerHTML=`<span class="ko">${fmtKo(cur.h,cur.m)}</span><span class="dg">${fmtDg(cur.h,cur.m)}</span>`;
+ const ctx={cur,clock,refresh,go:(h,m)=>{cur.h=h;cur.m=m;refresh();beep(S_TICK);}};
+ if(sl.ctl)document.getElementById('ctlbox').appendChild(mkControls(sl.ctl,cur,clock,()=>{ro.innerHTML=`<span class="ko">${fmtKo(cur.h,cur.m)}</span><span class="dg">${fmtDg(cur.h,cur.m)}</span>`;}));
+ (sl.btns||[]).forEach(b=>{const e=document.createElement('button');e.className='btn sky sm';e.textContent=b.t;e.onclick=()=>b.fn(ctx);document.getElementById('ex').appendChild(e);});
+ document.getElementById('spk').onclick=()=>speak(document.getElementById('bb').childNodes[0]?document.getElementById('bb').innerText.replace('🔊',''):'');
+ document.getElementById('back').onclick=()=>{lastState={h:cur.h,m:cur.m};go('home');};
+ document.getElementById('prev').onclick=()=>{lastState={h:cur.h,m:cur.m};go('lesson',si,idx-1);};
+ document.getElementById('nx').onclick=()=>{lastState={h:cur.h,m:cur.m};idx===slides.length-1?go('quiz',si):go('lesson',si,idx+1);};
+ if(idx===0)lastState={h:sl.h,m:sl.m};
+}
+
+/* ---------- 화면: 퀴즈 ---------- */
+const PRAISE=['정답이야! 🎉','대단해! ⭐','시계 박사다! 🕒','멋져! 🚀','최고야! 🌟','와, 척척이네! ✨'];
+function quiz(si){
+ const st=STAGES[si],qs=buildQuiz(si),res=[];let qi=0,tries=0,done=false;
+ function render(){
+  const q=qs[qi];tries=0;done=false;
+  const hasClock=q.h!==undefined;
+  app.innerHTML=`<div class="topbar"><button class="btn ghost sm" id="back">← 지도</button><div class="ttl">${si+1}단계 · ${st.title}</div>
+   <div class="pips">${qs.map((_,i)=>`<span class="pip ${i<qi?(res[i]?'ok':'miss'):''} ${i===qi?'cur':''}">★</span>`).join('')}</div></div>
+   <div class="card"><div class="speak"><div class="mascot">${MASCOT}</div><div class="bubble" id="qt">${qi+1}번. ${q.text}<button class="spk" id="spk" aria-label="읽어 주기">🔊</button></div></div>
+   <div class="qbody ${hasClock?'hasclock':''}"><div id="cl"></div><div id="an"></div></div>
+   <div class="fb" id="fb"></div><div class="nextrow"><button class="btn pink" id="next" hidden>${qi<qs.length-1?'다음 문제 ▶':'결과 보기 🌟'}</button></div></div>`;
+  document.getElementById('back').onclick=()=>{if(confirm('퀴즈를 그만하고 지도로 갈까요?'))go('home');};
+  document.getElementById('spk').onclick=()=>speak(document.getElementById('qt').innerText.replace('🔊',''));
+  document.getElementById('next').onclick=()=>{qi<qs.length-1?(qi++,render()):finish();};
+  const fb=(t,c)=>{const f=document.getElementById('fb');f.textContent=t;f.className='fb '+c;};
+  const win=()=>{done=true;res[qi]=tries===0;beep(S_OK);fb(tries===0?pick(PRAISE):'잘했어! 이제 알았지? 💪','good');document.getElementById('next').hidden=false;document.getElementById('next').focus();};
+  const an=document.getElementById('an'),cl=document.getElementById('cl');
+  let clock;
+  if(hasClock){clock=mkClock({showMin:q.showMin,tap:q.kind==='tap'});cl.appendChild(clock.el);if(q.kind!=='set')clock.set(q.h,q.m,true);}
+  if(q.kind==='read'||q.kind==='num'||q.kind==='mc'){
+   an.innerHTML=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.label}${o.sub?`<small>${o.sub}</small>`:''}</button>`).join('')}</div>`;
+   an.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i;
+    if(i===q.ans){b.classList.add('good');an.querySelectorAll('.opt').forEach(x=>x.disabled=true);win();}
+    else{b.classList.add('bad');b.disabled=true;tries++;beep(S_BAD);fb('아깝다! '+q.hint,'bad');}});
+  }else if(q.kind==='tap'){
+   clock.onTap(w=>{if(done)return;if(w===q.which){clock.hl(w);win();}else{tries++;beep(S_BAD);fb('아깝다! '+q.hint,'bad');}});
+  }else if(q.kind==='set'){
+   const cur={h:q.sh,m:q.sm};clock.set(cur.h,cur.m,true);
+   const ro=document.createElement('div');ro.className='readout';const upd=()=>{ro.innerHTML=`<span class="ko">${fmtKo(cur.h,cur.m)}</span><span class="dg">${fmtDg(cur.h,cur.m)}</span>`;};upd();
+   an.appendChild(ro);an.appendChild(mkControls(q.ctl,cur,clock,upd));
+   const ok=document.createElement('div');ok.className='nextrow';ok.innerHTML='<button class="btn pink" id="chk">✅ 다 맞췄어요!</button>';an.appendChild(ok);
+   ok.firstChild.onclick=()=>{if(done)return;
+    if(cur.h===q.h&&cur.m===q.m){ok.firstChild.disabled=true;win();return;}
+    tries++;beep(S_BAD);let hint;
+    if(cur.h!==q.h)hint=`짧은바늘이 ${q.h}를 가리키게 해 봐요.`;
+    else hint=q.m===0?'긴바늘이 12에 있어야 해요.':(q.m%5===0?`${q.m}분은 긴바늘이 ${q.m/5}를 가리켜요.`:`긴바늘이 ${Math.floor(q.m/5)}를 지나서 작은 눈금 ${q.m%5}칸 더 가요.`);
+    if(tries>=3){cur.h=q.h;cur.m=q.m;clock.set(q.h,q.m);upd();ok.firstChild.disabled=true;win();fb(`정답은 ${fmtKo(q.h,q.m)}이야. 이렇게 맞추면 돼! 😊`,'good');return;}
+    fb('아깝다! '+hint,'bad');};
+  }
+  if(q.kind==='tap'&&false){}
+ }
+ function finish(){const score=res.filter(Boolean).length;go('result',si,score);}
+ render();
+}
+
+/* ---------- 화면: 결과 ---------- */
+function result(si,score){
+ const pass=score>=4,stars=score===5?3:score===4?2:0;
+ if(pass){save.stars[si]=Math.max(save.stars[si],stars);persist();beep(S_WIN);confetti();}else beep(S_BAD);
+ const last=si===5,allDone=save.stars.every(s=>s>=2);
+ app.innerHTML=`<div class="card center"><div class="mascot" style="width:110px;margin:0 auto;animation:bob 2s infinite">${MASCOT}</div>
+  <h2 style="font-size:32px;margin:6px 0">${pass?`${STAGES[si].name} 통과! 🎉`:'조금만 더 힘내자! 💪'}</h2>
+  <div class="big">${pass?'★'.repeat(stars)+`<span style="opacity:.3">${'★'.repeat(3-stars)}</span>`:'★★★'.replace(/★/g,'☆')}</div>
+  <p>한 번에 맞힌 문제 <b style="color:var(--yellow);font-size:30px">${score}</b> / 5</p>
+  <p>${pass?(score===5?'모두 한 번에 맞혔어! 완벽해!':'아주 잘했어! 다음 별로 갈 준비 완료!'):'4문제 이상 한 번에 맞히면 다음 별이 열려요. 다시 배우고 도전해 볼까?'}</p>
+  <div class="foot" style="justify-content:center">${pass?(last?(allDone?'<button class="btn pink" id="cert">🏅 인증서 받기</button>':''):`<button class="btn pink" id="nextst">다음 별로 출발! 🚀</button>`):`<button class="btn" id="relearn">📖 다시 배우기</button><button class="btn pink" id="retry">🎯 다시 도전</button>`}
+  <button class="btn ghost" id="map">🗺️ 지도</button></div></div>`;
+ const $=id=>document.getElementById(id);
+ $('map').onclick=()=>go('home');
+ if($('nextst'))$('nextst').onclick=()=>go('lesson',si+1,0);
+ if($('relearn'))$('relearn').onclick=()=>go('lesson',si,0);
+ if($('retry'))$('retry').onclick=()=>go('quiz',si);
+ if($('cert'))$('cert').onclick=()=>go('cert');}
+
+/* ---------- 화면: 놀이터·인증서 ---------- */
+function play(){
+ app.innerHTML=`<div class="topbar"><button class="btn ghost sm" id="back">← 지도</button><div class="ttl">🕒 시계 놀이터</div><button class="btn ghost sm" id="tg">분 숫자 보기</button></div>
+ <div class="card pgrid"><div id="cl"></div><div><div class="bubble">마음대로 바늘을 움직여 봐! 어떤 시각이 되는지 ${Y('읽어 보고')}, 🔊를 눌러 확인해 봐요.</div><div class="readout" id="ro"></div><div id="cb"></div>
+ <div class="extra"><button class="btn sky sm" id="say">🔊 시각 읽어 주기</button><button class="btn sm" id="rnd">🎲 랜덤 시각</button></div></div></div>`;
+ const cur={h:3,m:0};let showMin=false,clock;
+ const mount=()=>{const box=document.getElementById('cl');box.innerHTML='';clock=mkClock({showMin});box.appendChild(clock.el);clock.set(cur.h,cur.m,true);
+  const cb=document.getElementById('cb');cb.innerHTML='';cb.appendChild(mkControls({h:1,m5:1,m1:1},cur,clock,upd));};
+ const upd=()=>{document.getElementById('ro').innerHTML=`<span class="ko">${fmtKo(cur.h,cur.m)}</span><span class="dg">${fmtDg(cur.h,cur.m)}</span>`;};
+ mount();upd();
+ document.getElementById('back').onclick=()=>go('home');
+ document.getElementById('tg').onclick=()=>{showMin=!showMin;mount();};
+ document.getElementById('say').onclick=()=>speak(fmtKo(cur.h,cur.m));
+ document.getElementById('rnd').onclick=()=>{cur.h=rint(1,12);cur.m=pick([0,5,10,15,20,25,30,35,40,45,50,55]);clock.set(cur.h,cur.m);upd();};}
+function cert(){
+ const d=new Date(),ds=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
+ app.innerHTML=`<div class="cert"><div style="width:90px;margin:0 auto">${MASCOT}</div><h2>우주 시계 박사 인증서</h2><div class="nm">은우</div>
+  <p style="font-size:24px;line-height:1.7">위 어린이는 별이와 함께 6개의 별을 여행하며<br>시계 읽기를 척척 해냈음을 인정합니다. 🏅</p><p>${ds}</p><div style="font-size:30px">⭐ 🚀 🪐 🕒 🌙</div></div>
+  <div class="foot noprint" style="justify-content:center"><button class="btn" onclick="window.print()">🖨️ 인쇄하기</button><button class="btn ghost" id="map">🗺️ 지도</button></div>`;
+ document.getElementById('map').onclick=()=>go('home');confetti();beep(S_WIN);}
+
+const views={home,lesson,quiz,result,play,cert};
+home();
+</script>
+</body>
+</html>

@@ -47,3 +47,7 @@
 - 같은 문제 방지: 마을을 1권 1일차부터 차례로 배정하면서 이미 쓴 문제(질문+그림)를 모두 기억해 다시 뽑지 않습니다. 문제가 모자라면 풀을 늘려 다시 뽑습니다.
 
 새 책(11권 이후)을 추가하려면 `eunwoo_math_code/`에 `bk11.py`를 만들고 `build_quiz.py`의 `NBOOKS`, `BOOK_INFO`, `MODS`를 늘립니다.
+
+## 별도 페이지
+
+- 시계 학습(우주 시계 여행): https://kanghyewoo112.github.io/ewmath/clock/ — `clock/index.html` 한 파일. 7세용, 6단계 배우기+퀴즈, 퀴즈 통과 시 다음 별이 열립니다.
